@@ -5,10 +5,10 @@ import { ScreenHeader } from '../../components/ui/ScreenHeader'
 import { Card } from '../../components/ui/Card'
 import { DonutRing } from '../../components/ui/DonutRing'
 import { useGoals, useSettingsState } from '../../state/settingsQueries'
-import { computeGoalProgress } from '../../domain/goals'
+import { computeGoalProgress, computeSuggestedMonthlyContribution } from '../../domain/goals'
 import { DEFAULT_ICON, ICONS } from '../../icons/categoryIcons'
 import { formatAmount } from '../../utils/currency'
-import { dateLocale, fromDateKey } from '../../utils/date'
+import { dateLocale, fromDateKey, today } from '../../utils/date'
 import { GoalFormSheet } from './GoalFormSheet'
 import { ContributeToGoalSheet } from './ContributeToGoalSheet'
 import type { Goal } from '../../domain/types'
@@ -58,6 +58,7 @@ export function GoalsScreen() {
           {activeGoals.map((goal) => {
             const Icon = ICONS[goal.icon] ?? ICONS[DEFAULT_ICON]
             const progress = computeGoalProgress(goal)
+            const monthly = computeSuggestedMonthlyContribution(goal, today())
             return (
               <Card key={goal.id} variant="surface" className="space-y-3">
                 <button type="button" onClick={() => { setEditingGoal(goal); setFormOpen(true) }} className="flex w-full items-center gap-4 text-start">
@@ -77,6 +78,15 @@ export function GoalsScreen() {
                   </div>
                   <span className="shrink-0 text-sm font-bold tabular-nums text-accent-strong">{progress.pct}%</span>
                 </button>
+                {goal.status === 'active' && monthly !== null && (
+                  <div className="flex items-center justify-between rounded-2xl bg-accent-soft px-3 py-2">
+                    <span className="text-xs text-accent-strong">{t('goals.saveMonthly')}</span>
+                    <span className="text-sm font-bold tabular-nums text-accent-strong">
+                      {formatAmount(monthly, currency, language as 'en' | 'ar')}
+                      <span className="text-[11px] font-medium"> / {t('goals.perMonth')}</span>
+                    </span>
+                  </div>
+                )}
                 {goal.status === 'active' && (
                   <button
                     type="button"

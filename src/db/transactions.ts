@@ -2,6 +2,7 @@ import type { Importance, ImportanceOrUnclassified } from '../domain/types'
 import { today } from '../utils/date'
 import { makeId } from '../utils/id'
 import { adjustBankBalance } from './bankBalance'
+import { resolveOtherCategoryId } from './categories'
 import { db } from './db'
 
 export interface AddTransactionInput {
@@ -67,6 +68,15 @@ export async function addTransaction(input: AddTransactionInput): Promise<void> 
   } else {
     itemName = 'Uncategorized'
     importance = 'unclassified'
+  }
+
+  // No category chosen anywhere → file the expense under the "Other" catch-all
+  // so reports never have an untagged bucket. New library items inherit it too.
+  if (!categoryId) {
+    categoryId = await resolveOtherCategoryId()
+    if (spendingItemId && input.newItem?.saveToLibrary) {
+      await db.spendingItems.update(spendingItemId, { categoryId, updatedAt: now })
+    }
   }
 
   const periodId = await findPeriodIdForDate(date)

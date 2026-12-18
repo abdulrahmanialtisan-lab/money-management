@@ -8,6 +8,10 @@ import { IconPicker } from '../../components/ui/IconPicker'
 import { ColorSwatchPicker } from '../../components/ui/ColorSwatchPicker'
 import { upsertGoal, deleteGoal } from '../../db/goals'
 import { useUiStore } from '../../state/uiStore'
+import { useSettingsState } from '../../state/settingsQueries'
+import { computeSuggestedMonthlyContribution } from '../../domain/goals'
+import { formatAmount } from '../../utils/currency'
+import { today } from '../../utils/date'
 import { DEFAULT_COLOR, DEFAULT_ICON } from '../../icons/categoryIcons'
 import type { Goal } from '../../domain/types'
 
@@ -21,6 +25,8 @@ interface GoalFormSheetProps {
 export function GoalFormSheet({ open, onClose, editingGoal, currency }: GoalFormSheetProps) {
   const { t } = useTranslation()
   const showToast = useUiStore((s) => s.showToast)
+  const settingsState = useSettingsState()
+  const language = settingsState !== 'loading' && settingsState !== 'not-found' ? (settingsState.language as 'en' | 'ar') : 'ar'
 
   const [name, setName] = useState('')
   const [targetAmount, setTargetAmount] = useState('')
@@ -75,6 +81,27 @@ export function GoalFormSheet({ open, onClose, editingGoal, currency }: GoalForm
         </div>
 
         <TextField label={t('goals.targetDate')} type="date" value={targetDate} onChange={(e) => setTargetDate(e.target.value)} />
+
+        {(() => {
+          if (!Number(targetAmount)) return null
+          if (!targetDate) {
+            return <p className="rounded-2xl bg-surface-2 px-4 py-3 text-xs text-muted">{t('goals.monthlyNeedsDate')}</p>
+          }
+          const monthly = computeSuggestedMonthlyContribution(
+            { targetAmount: Number(targetAmount), currentAmount: editingGoal?.currentAmount ?? 0, targetDate },
+            today(),
+          )
+          if (monthly === null) return null
+          return (
+            <div className="rounded-2xl bg-accent-soft px-4 py-3">
+              <p className="text-xs text-accent-strong">{t('goals.monthlyPlanLabel')}</p>
+              <p className="mt-0.5 text-lg font-bold tabular-nums text-accent-strong">
+                {formatAmount(monthly, currency, language)}
+                <span className="text-xs font-medium"> / {t('goals.perMonth')}</span>
+              </p>
+            </div>
+          )
+        })()}
 
         <div>
           <span className="mb-1.5 block text-sm font-medium text-ink-soft">{t('items.icon')}</span>

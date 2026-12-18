@@ -15,9 +15,11 @@ interface ItemFormSheetProps {
   open: boolean
   onClose: () => void
   editingItem?: SpendingItem
+  /** Pre-link a new subcategory to this category when adding from a category. */
+  presetCategoryId?: string
 }
 
-export function ItemFormSheet({ open, onClose, editingItem }: ItemFormSheetProps) {
+export function ItemFormSheet({ open, onClose, editingItem, presetCategoryId }: ItemFormSheetProps) {
   const { t } = useTranslation()
   const showToast = useUiStore((s) => s.showToast)
   const categories = useCategories()
@@ -35,8 +37,8 @@ export function ItemFormSheet({ open, onClose, editingItem }: ItemFormSheetProps
     setImportance(editingItem?.importance ?? 'important')
     setIcon(editingItem?.icon ?? DEFAULT_ICON)
     setColor(editingItem?.color ?? DEFAULT_COLOR)
-    setCategoryId(editingItem?.categoryId)
-  }, [open, editingItem])
+    setCategoryId(editingItem?.categoryId ?? presetCategoryId)
+  }, [open, editingItem, presetCategoryId])
 
   async function handleSave() {
     if (!name.trim()) return
