@@ -5,14 +5,14 @@ import { ScreenHeader } from '../../components/ui/ScreenHeader'
 import { useCategories, useSpendingItems } from '../../state/settingsQueries'
 import { DEFAULT_ICON, ICONS } from '../../icons/categoryIcons'
 import { CategoryFormSheet } from './CategoryFormSheet'
-import type { Category } from '../../domain/types'
+import { CategoryDetailSheet } from './CategoryDetailSheet'
 
 export function CategoriesScreen() {
   const { t } = useTranslation()
   const categories = useCategories()
   const items = useSpendingItems(true)
-  const [formOpen, setFormOpen] = useState(false)
-  const [editingCategory, setEditingCategory] = useState<Category | undefined>()
+  const [newFormOpen, setNewFormOpen] = useState(false)
+  const [detailCategoryId, setDetailCategoryId] = useState<string | undefined>()
 
   const itemCountByCategory = new Map<string, number>()
   for (const item of items ?? []) {
@@ -21,13 +21,7 @@ export function CategoriesScreen() {
   }
 
   function openNew() {
-    setEditingCategory(undefined)
-    setFormOpen(true)
-  }
-
-  function openEdit(category: Category) {
-    setEditingCategory(category)
-    setFormOpen(true)
+    setNewFormOpen(true)
   }
 
   return (
@@ -53,7 +47,7 @@ export function CategoriesScreen() {
               <button
                 key={category.id}
                 type="button"
-                onClick={() => openEdit(category)}
+                onClick={() => setDetailCategoryId(category.id)}
                 className="flex flex-col items-start gap-2 rounded-2xl bg-surface p-4 text-start"
               >
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl" style={{ backgroundColor: `${category.color}22` }}>
@@ -67,7 +61,8 @@ export function CategoriesScreen() {
         </div>
       )}
 
-      <CategoryFormSheet open={formOpen} onClose={() => setFormOpen(false)} editingCategory={editingCategory} />
+      <CategoryFormSheet open={newFormOpen} onClose={() => setNewFormOpen(false)} />
+      <CategoryDetailSheet categoryId={detailCategoryId} onClose={() => setDetailCategoryId(undefined)} />
     </div>
   )
 }

@@ -143,7 +143,12 @@
     "empty": "No categories yet — add one to start grouping your items.",
     "archive": "Archive",
     "itemCount": "{{count}} items",
-    "none": "Uncategorized"
+    "none": "Uncategorized",
+    "subItems": "Subcategories",
+    "subItemCount": "{{count}} subcategories",
+    "noSubItems": "No subcategories yet — add one under this category.",
+    "addSubItem": "Add subcategory",
+    "deleteConfirm": "Delete this category? Items under it become uncategorized. This can't be undone."
   },
   "goals": {
     "title": "Savings Goals",
@@ -160,7 +165,11 @@
     "achieved": "🎉 Goal reached",
     "addContribution": "Add contribution",
     "contribute": "Add to {{name}}",
-    "suggestedWeekly": "Suggested: {{amount}} / week to hit your target date"
+    "suggestedWeekly": "Suggested: {{amount}} / week to hit your target date",
+    "monthlyNeedsDate": "Add a target date and I'll work out how much to save each month.",
+    "monthlyPlanLabel": "Monthly savings plan",
+    "perMonth": "month",
+    "saveMonthly": "Save monthly"
   },
   "debts": {
     "title": "Debts",
@@ -237,7 +246,8 @@
     "contributionSaved": "Contribution added",
     "debtSaved": "Debt saved",
     "debtDeleted": "Debt deleted",
-    "paymentRecorded": "Payment recorded"
+    "paymentRecorded": "Payment recorded",
+    "categoryDeleted": "Category deleted"
   },
   "settings": {
     "title": "Settings",

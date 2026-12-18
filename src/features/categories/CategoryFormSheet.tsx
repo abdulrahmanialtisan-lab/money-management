@@ -5,7 +5,7 @@ import { TextField } from '../../components/ui/TextField'
 import { Pill } from '../../components/ui/Pill'
 import { IconPicker } from '../../components/ui/IconPicker'
 import { ColorSwatchPicker } from '../../components/ui/ColorSwatchPicker'
-import { upsertCategory, archiveCategory } from '../../db/categories'
+import { upsertCategory, archiveCategory, deleteCategory } from '../../db/categories'
 import { useUiStore } from '../../state/uiStore'
 import { DEFAULT_COLOR, DEFAULT_ICON } from '../../icons/categoryIcons'
 import type { Category } from '../../domain/types'
@@ -51,6 +51,14 @@ export function CategoryFormSheet({ open, onClose, editingCategory }: CategoryFo
     onClose()
   }
 
+  async function handleDelete() {
+    if (!editingCategory) return
+    if (!window.confirm(t('categories.deleteConfirm'))) return
+    await deleteCategory(editingCategory.id)
+    showToast(t('toast.categoryDeleted'))
+    onClose()
+  }
+
   return (
     <Sheet open={open} onClose={onClose} title={editingCategory ? t('categories.editCategory') : t('categories.addCategory')}>
       <div className="space-y-4">
@@ -71,9 +79,14 @@ export function CategoryFormSheet({ open, onClose, editingCategory }: CategoryFo
         </Pill>
 
         {editingCategory && (
-          <Pill variant="outline" className="w-full" onClick={handleArchive}>
-            {t('categories.archive')}
-          </Pill>
+          <div className="flex gap-2">
+            <Pill variant="outline" className="flex-1" onClick={handleArchive}>
+              {t('categories.archive')}
+            </Pill>
+            <Pill variant="outline" className="flex-1 text-danger-strong" onClick={handleDelete}>
+              {t('common.delete')}
+            </Pill>
+          </div>
         )}
       </div>
     </Sheet>

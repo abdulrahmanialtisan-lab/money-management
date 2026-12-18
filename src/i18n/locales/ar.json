@@ -143,7 +143,12 @@
     "empty": "ما فيه فئات بعد — أضف واحدة عشان تبدأ تجمّع أصنافك.",
     "archive": "أرشفة",
     "itemCount": "{{count}} صنف",
-    "none": "بدون فئة"
+    "none": "بدون فئة",
+    "subItems": "الأصناف الفرعية",
+    "subItemCount": "{{count}} صنف فرعي",
+    "noSubItems": "ما فيه أصناف فرعية بعد — أضف واحداً تحت هذه الفئة.",
+    "addSubItem": "إضافة صنف فرعي",
+    "deleteConfirm": "حذف هذه الفئة؟ الأصناف تحتها تصير بدون فئة، ولا يمكن التراجع."
   },
   "goals": {
     "title": "أهداف الادخار",
@@ -160,7 +165,11 @@
     "achieved": "🎉 تم تحقيق الهدف",
     "addContribution": "إضافة مساهمة",
     "contribute": "إضافة إلى {{name}}",
-    "suggestedWeekly": "المقترح: {{amount}} أسبوعياً عشان توصل للتاريخ المستهدف"
+    "suggestedWeekly": "المقترح: {{amount}} أسبوعياً عشان توصل للتاريخ المستهدف",
+    "monthlyNeedsDate": "أضف تاريخاً مستهدفاً وأحسب لك كم تدّخر كل شهر.",
+    "monthlyPlanLabel": "خطة الادخار الشهرية",
+    "perMonth": "شهرياً",
+    "saveMonthly": "ادّخر شهرياً"
   },
   "debts": {
     "title": "الديون",
@@ -237,7 +246,8 @@
     "contributionSaved": "تمت إضافة المساهمة",
     "debtSaved": "تم حفظ الدين",
     "debtDeleted": "تم حذف الدين",
-    "paymentRecorded": "تم تسجيل الدفعة"
+    "paymentRecorded": "تم تسجيل الدفعة",
+    "categoryDeleted": "تم حذف الفئة"
   },
   "settings": {
     "title": "الإعدادات",

@@ -58,6 +58,26 @@ export async function upsertCategory(input: UpsertCategoryInput): Promise<string
   return id
 }
 
+/**
+ * The id of the "Other" catch-all category, used when an expense is logged
+ * without a category. Prefers a live category carrying the `other` icon;
+ * falls back to a dormant (archived) one, or creates it if none exists at all.
+ */
+export async function resolveOtherCategoryId(): Promise<string> {
+  const all = await db.categories.toArray()
+  const live = all.find((c) => c.icon === 'other' && !c.archived)
+  if (live) return live.id
+  const dormant = all.find((c) => c.icon === 'other')
+  if (dormant) return dormant.id
+
+  const settings = await db.settings.get('singleton')
+  const name = settings?.language === 'en' ? 'Other' : 'أخرى'
+  const now = new Date().toISOString()
+  const id = makeId()
+  await db.categories.add({ id, name, icon: 'other', color: '#8a8a86', archived: false, createdAt: now, updatedAt: now })
+  return id
+}
+
 export async function archiveCategory(id: string): Promise<void> {
   await db.categories.update(id, { archived: true, updatedAt: new Date().toISOString() })
 }
